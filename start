@@ -1,0 +1,20 @@
+docker run -d --name web1 \
+--network lab11net \
+-p 8081:80 \
+-v ~/lab11v2/lab11:/usr/share/nginx/html:ro,z \
+-v ~/lab11v2/lab11/logs_web1:/var/log/nginx:Z \
+nginx:latest
+
+docker run -d --name web2 \
+--network lab11net \
+-p 8082:80 \
+-v ~/lab11v2/lab11:/usr/share/nginx/html:ro,z \
+-v ~/lab11v2/lab11/logs_web2:/var/log/nginx:Z \
+nginx:latest
+
+docker run -d --name web3 \
+--network lab11net \
+-p 8083:80 \
+-v ~/lab11v2/lab11:/usr/share/nginx/html:ro,z \
+-v ~/lab11v2/lab11/logs_web3:/var/log/nginx:Z \
+nginx:latest
